@@ -15,6 +15,9 @@ def jobs():
     fresher_only = request.args.get("fresher_only", "true").lower() != "false"
     return jsonify(search(JOBS, city=city, role_contains=q, fresher_only=fresher_only))
 
+@app.get("/")
+def index():
+    return jsonify({"message": "Job feed API", "try": "/jobs?city=Pune&q=analyst"})
 
 if __name__ == "__main__":
     app.run(debug=True)
